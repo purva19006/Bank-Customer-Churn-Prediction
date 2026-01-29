@@ -20,7 +20,7 @@ To get started with this project, follow these steps:
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/your-username/customer-churn-prediction.git
+    git clone https://github.com/purva19006/Bank-Customer-Churn-Prediction
     ```
 2.  **Install the dependencies**:
     ```bash
@@ -34,3 +34,4 @@ To get started with this project, follow these steps:
 ## Results
 
 The performance of the models is evaluated using metrics such as accuracy, precision, recall, and F1-score. The results are summarized in the notebook.
+
