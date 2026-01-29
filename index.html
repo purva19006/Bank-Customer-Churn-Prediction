@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.05);
+            border-radius: 5px;
+        }
+        .kpi {
+            text-align: center;
+        }
+        .kpi .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .kpi .label {
+            font-size: 1em;
+            color: #666;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .links a {
+            margin: 0 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Churn Prediction Dashboard</h1>
+
+        <div class="grid">
+            <div class="card kpi">
+                <div class="value" id="churn-rate">20.4%</div>
+                <div class="label">Overall Churn Rate</div>
+            </div>
+            <div class="card">
+                <canvas id="churnByCountryChart"></canvas>
+            </div>
+            <div class="card">
+                <canvas id="churnByGenderChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <h2>Model Performance</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-score</th>
+                        <th>ROC-AUC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Logistic Regression</td>
+                        <td>0.81</td>
+                        <td>0.60</td>
+                        <td>0.21</td>
+                        <td>0.31</td>
+                        <td>0.82</td>
+                    </tr>
+                    <tr>
+                        <td>Random Forest</td>
+                        <td>0.96</td>
+                        <td>0.98</td>
+                        <td>0.83</td>
+                        <td>0.90</td>
+                        <td>0.98</td>
+                    </tr>
+                    <tr>
+                        <td>Gradient Boosting</td>
+                        <td>0.95</td>
+                        <td>0.92</td>
+                        <td>0.81</td>
+                        <td>0.86</td>
+                        <td>0.98</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <h2>Feature Importance (Gradient Boosting)</h2>
+            <canvas id="featureImportanceChart"></canvas>
+        </div>
+
+        <div class="links">
+            <a href="customer_churn_prediction.ipynb">View the Jupyter Notebook</a>
+            <a href="README.md">Read the documentation</a>
+        </div>
+    </div>
+
+    <script>
+        // Data for charts (replace with actual data from your notebook)
+        const churnByCountryData = {
+            labels: ['France', 'Germany', 'Spain'],
+            datasets: [{
+                label: 'Churn Count',
+                data: [810, 814, 413],
+                backgroundColor: ['#ff6384', '#36a2eb', '#ffce56']
+            }]
+        };
+
+        const churnByGenderData = {
+            labels: ['Male', 'Female'],
+            datasets: [{
+                label: 'Churn Count',
+                data: [1139, 898],
+                backgroundColor: ['#36a2eb', '#ff6384']
+            }]
+        };
+
+        const featureImportanceData = {
+            labels: ['age', 'balance', 'credit_score', 'estimated_salary', 'tenure', 'country_Germany', 'num_of_products'],
+            datasets: [{
+                label: 'Importance',
+                data: [0.25, 0.15, 0.12, 0.11, 0.10, 0.08, 0.07],
+                backgroundColor: '#36a2eb'
+            }]
+        };
+
+        // Chart initializations
+        new Chart(document.getElementById('churnByCountryChart'), {
+            type: 'doughnut',
+            data: churnByCountryData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'Churn by Country' }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('churnByGenderChart'), {
+            type: 'pie',
+            data: churnByGenderData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'Churn by Gender' }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('featureImportanceChart'), {
+            type: 'bar',
+            data: featureImportanceData,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Top 7 Feature Importances' }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
